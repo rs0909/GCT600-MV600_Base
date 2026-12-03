@@ -89,15 +89,18 @@ public class MixamoRetargeter : MonoBehaviour
         }
     }
 
-    void Start()
+    // OnEnable, not Start: an avatar turned off during the delay (WallAvatarChoice swapping the characters) loses the
+    // coroutine, and Start never runs again, so it would stay in T-pose for good. It retries each time it is enabled.
+    void OnEnable()
     {
-        StartCoroutine(InitAfterDelay());
+        if (limbMappings == null) StartCoroutine(InitAfterDelay());
     }
 
     IEnumerator InitAfterDelay()
     {
         // Wait for StreamManager to create its clients
         yield return new WaitForSeconds(3f);
+        if (limbMappings != null) yield break; // initialised meanwhile
 
         // Auto-find a Pose-type client from StreamManager
         if (poseClient == null && streamManager != null)
@@ -165,7 +168,9 @@ public class MixamoRetargeter : MonoBehaviour
 
     void LateUpdate()
     {
-        if (poseClient == null || poseClient.latestPoseData == null) return;
+        // limbMappings is built by Init after the start delay; a poseClient handed over earlier (WallSlotAvatar,
+        // QuestOtherAvatar) may already have data before that.
+        if (limbMappings == null || poseClient == null || poseClient.latestPoseData == null) return;
 
         var wl = poseClient.latestPoseData.world_landmarks;
         if (wl == null || wl.Count < 29) return;

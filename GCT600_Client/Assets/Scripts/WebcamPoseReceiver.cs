@@ -22,6 +22,14 @@ public sealed class WebcamPoseReceiver : MonoBehaviour
     [Tooltip("Frames older than this count as lost.")]
     public float staleAfter = 0.5f;
 
+    [Header("Quest slot (photo booth)")]
+    [Tooltip("When set, connects to this headset's own pose port of the photo booth (config \"pose_slot_ports\"), " +
+             "which sends the person wearing this Quest, and to the relay PC's address (relay.txt) unless pose.txt " +
+             "is present. Empty: serverAddress:serverPort (server_pose.py, the left-most person, one client).")]
+    public TaekwonQuestSlot questSlot;
+    public int slotPortA = 5056;
+    public int slotPortB = 5057;
+
     [Header("Runtime status")]
     [SerializeField] private string status = "idle";
     [SerializeField] private string addressSource;
@@ -42,6 +50,16 @@ public sealed class WebcamPoseReceiver : MonoBehaviour
     private void Awake()
     {
         address = ReadAddressFile(out addressSource);
+        if (questSlot != null) // TaekwonQuestSlot (order -100) has read slot.txt and relay.txt by now
+        {
+            serverPort = questSlot.ActiveSlot == TaekwonQuestSlot.Slot.A ? slotPortA : slotPortB;
+            string relay = questSlot.headSender != null ? questSlot.headSender.serverAddress : questSlot.serverAddress;
+            if (addressSource == "Inspector" && !string.IsNullOrWhiteSpace(relay))
+            {
+                address = relay.Trim();
+                addressSource = "relay address (slot " + questSlot.ActiveSlot + ")";
+            }
+        }
     }
 
     private void OnEnable()

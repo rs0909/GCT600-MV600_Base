@@ -96,3 +96,26 @@ sysinfo.txt
 /GCT600_Client/Assets/Oculus/Avatar2_SampleAssets.meta
 /GCT600_Client/Assets/Oculus/Avatar2/CoreAssets/
 /GCT600_Client/Assets/Oculus/Avatar2/CoreAssets.meta
+# Photo booth shots (raw images, may show people)
+GCT600_Server/photobooth/output/
+GCT600_Server/photobooth/recordings/
+GCT600_Server/photobooth/templates/backup/
+
+# Local Meta developer token: never commit
+GCT600_Client/Assets/Resources/DevAgentSettings.asset
+GCT600_Client/Assets/Resources/DevAgentSettings.asset.meta
+
+# Meta Avatars SDK samples (288 MB, re-imported by the package)
+/GCT600_Client/Assets/Samples/
+/GCT600_Client/Assets/Samples.meta
+# Unity temp / scene recovery
+/GCT600_Client/.utmp/
+/GCT600_Client/Assets/_Recovery/
+/GCT600_Client/Assets/_Recovery.meta
+# Third-party data kept local: KCISA poomsae mocap (659 MB, KOGL attribution), PMPose handover
+/GCT600_Server/asset/
+# Templates recorded from the webcam show real people
+GCT600_Server/photobooth/templates/pose*.jpg
+
+# Unity build by-products
+*_BurstDebugInformation_DoNotShip/

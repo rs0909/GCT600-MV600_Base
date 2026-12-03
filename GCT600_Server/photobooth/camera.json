@@ -1,0 +1,55 @@
+{
+ "width": 1280,
+ "height": 720,
+ "fx": 1312.1944586107495,
+ "fy": 1312.1944586107495,
+ "cx": 640.0,
+ "cy": 360.0,
+ "dist": [],
+ "position": [
+  0.2743,
+  1.181,
+  2.659
+ ],
+ "rotation": [
+  -0.003719,
+  -0.998879,
+  0.043963,
+  0.017177
+ ],
+ "pose_calibrated": true,
+ "pose_rms_px": 6.93,
+ "pose_pairs": 113,
+ "hfov_deg_fitted": 52.0,
+ "pose_pairs_fraction": 0.711,
+ "camera_latency_s": 0.2,
+ "hfov_note": "60 deg chosen from tape measurements (webcam 1.30 m high, 2.50 m to the standing spot); the run alone could not tell 25-78 deg apart",
+ "slots": {
+  "B": {
+   "position": [
+    -3.4317,
+    1.2233,
+    -0.3715
+   ],
+   "rotation": [
+    0.031582,
+    0.766532,
+    -0.030808,
+    0.640689
+   ],
+   "pose_rms_px": 8.27,
+   "pose_pairs": 115,
+   "pose_pairs_fraction": 0.788,
+   "camera_latency_s": 0.23,
+   "to_shared": {
+    "yaw_deg": 81.75,
+    "shift": [
+     1.1344,
+     -0.0423,
+     -0.6839
+    ]
+   },
+   "calibrated": "2026-12-02 12:12:36"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "camera": 0,
+  "people": 2,
+  "num_poses": 4,
+  "targets": ["pose1", "pose2"],
+  "templates_dir": "photobooth/templates",
+  "output_dir": "photobooth/output",
+  "camera_file": "photobooth/camera.json",
+  "match": {"threshold": 0.9, "hold_seconds": 0.6, "depth_weight": 0.5, "min_visibility": 0.5, "rule": "each",
+            "trigger": "peak", "enter": 0.75, "drop": 0.04, "settle_seconds": 0.4},
+  "cooldown_seconds": 2.0,
+  "template_countdown": 3.0,
+  "min_template_limbs": 6,
+  "ghost": true,
+  "relay": {
+    "host": "127.0.0.1",
+    "port": 5060,
+    "result_channel": "photo",
+    "status_channel": "booth",
+    "head_channels": {"A": "head-A", "B": "head-B"}
+  },
+  "status_rate": 15.0,
+  "quest_window": {"before": 3.2, "after": 0.4},
+  "refiners": ["placeholder", "egoexomocap"],
+  "placeholder": {"default_depth": 2.5, "max_assoc_px": 250.0},
+  "egoexomocap": {"url": "http://127.0.0.1:5070", "timeout": 60.0, "after": 0.3, "floor_y": 0.0,
+                  "send_frames": true, "label_slots": {"P0": "A", "P1": "B"}},
+  "serve_unity": true
+}

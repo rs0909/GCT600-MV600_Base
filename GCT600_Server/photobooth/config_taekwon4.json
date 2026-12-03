@@ -1,0 +1,143 @@
+{
+  "_notes": [
+    "Four Taekwondo poses: python -m photobooth.app --config photobooth/config_taekwon4.json",
+    "Templates needed per target: <target>.json (R key or template_picker) and, for reselect, <target>.3d.json (make_template3d).",
+    "Values marked TUNE are first guesses: check them with replay_eval on recorded sessions.",
+    "Templates: the four-cut poses the collaborator picked from Taegeuk 5 (Taeguek05.fbx, KCISA mocap; Unity Assets/Poomsae/Taegeuk5/Taegeuk5_FourCut.asset): hammer_fist frame 470, ready_stance 2476, front_kick 744, side_kick 1680 (--yaw 265: in profile as on its card). Made with python -m photobooth.mocap_template make ... --speed 0.7 (demo clips at the ghost's speed). The kicks' threshold 0.68 (was 0.72, too hard to reach, 2026-12-02) / enter 0.6: the instructor kicks far higher than visitors.",
+    "hammer_fist / ready_stance arm_focus 0.5: both arms must match too (standing with the arms down scored 0.74 against a punch without it, session 20261202_022653).",
+    "ready_stance (TUNE): arms hanging down scores 0.93 against it with the usual settings (only the fists in front of the belly differ), so it uses depth_weight 1.0 and arm_focus 1.0: arms down 0.79, a ready stance with simulated MediaPipe noise 0.88-0.94. Threshold 0.84: lower it if real ready stances are missed, raise it if just standing gets shot.",
+    "pose_model full: with someone in view the heavy model took ~120 ms per frame (booth at 5-7 fps, so a kick got 2-3 frames and the EgoExo window ~16 of its 96); full ~50 ms. Back to \"heavy\" if poses look worse.",
+    "egoexomocap fit_2d_targets: kicks are fitted to the 2D keypoints EgoExoMoCap was given (photobooth/fit2d.py). The model left the kicking leg ~45 deg low (ankle 276-307 px off, session 20261202_014317); the fit puts it on the keypoints (1-3 px) keeping the bone lengths.",
+    "2026-12-02: hammer_fist (was 0.72) and ready_stance (was 0.84) threshold 0.9 at the user's request (0.95 first); lower again if real people are not shot (a simulated ready stance with MediaPipe noise scored 0.88-0.94)."
+  ],
+  "camera": 0,
+  "people": 2,
+  "num_poses": 4,
+  "pose_model": "full",
+  "targets": [
+    "hammer_fist",
+    "ready_stance",
+    "front_kick",
+    "side_kick"
+  ],
+  "templates_dir": "photobooth/templates",
+  "output_dir": "photobooth/output",
+  "camera_file": "photobooth/camera.json",
+  "match": {
+    "threshold": 0.9,
+    "hold_seconds": 0.6,
+    "depth_weight": 0.5,
+    "min_visibility": 0.5,
+    "rule": "each",
+    "trigger": "peak",
+    "enter": 0.75,
+    "drop": 0.04,
+    "settle_seconds": 0.4,
+    "yaw_invariant": true
+  },
+  "per_target": {
+    "hammer_fist": {
+      "trigger": "still",
+      "hold_seconds": 0.5,
+      "max_joint_speed": 0.6,
+      "max_head_speed": 0.3,
+      "threshold": 0.9,
+      "arm_focus": 0.5
+    },
+    "ready_stance": {
+      "trigger": "still",
+      "hold_seconds": 0.5,
+      "max_joint_speed": 0.6,
+      "max_head_speed": 0.3,
+      "threshold": 0.9,
+      "arm_focus": 1.0,
+      "depth_weight": 1.0
+    },
+    "front_kick": {
+      "trigger": "extreme",
+      "metric": "kick_height",
+      "settle_seconds": 0.3,
+      "threshold": 0.68,
+      "enter": 0.6
+    },
+    "side_kick": {
+      "trigger": "extreme",
+      "metric": "kick_height",
+      "settle_seconds": 0.3,
+      "threshold": 0.68,
+      "enter": 0.6
+    }
+  },
+  "independent_sessions": true,
+  "cooldown_seconds": 2.0,
+  "template_countdown": 3.0,
+  "min_template_limbs": 6,
+  "ghost": true,
+  "relay": {
+    "host": "127.0.0.1",
+    "port": 5060,
+    "result_channel": "photo",
+    "status_channel": "booth",
+    "head_channels": {
+      "A": "head-A",
+      "B": "head-B"
+    }
+  },
+  "status_rate": 15.0,
+  "quest_window": {
+    "before": 3.2,
+    "after": 0.7
+  },
+  "refiners": [
+    "placeholder",
+    "egoexomocap"
+  ],
+  "placeholder": {
+    "default_depth": 2.5,
+    "max_assoc_px": 250.0
+  },
+  "egoexomocap": {
+    "url": "http://127.0.0.1:5070",
+    "timeout": 300.0,
+    "after": 0.6,
+    "floor_y": 0.0,
+    "send_frames": true,
+    "label_slots": {
+      "P0": "A",
+      "P1": "B"
+    },
+    "fit_2d_targets": [
+      "front_kick",
+      "side_kick"
+    ],
+    "reselect": {
+      "enabled": true,
+      "before_frames": 15,
+      "after_frames": 18,
+      "min_gain": 0.02,
+      "require_exo": true,
+      "fallback_mediapipe": true,
+      "align_preview": true
+    }
+  },
+  "record": {
+    "enabled": true,
+    "dir": "photobooth/recordings",
+    "video": true
+  },
+  "souvenir": {
+    "enabled": true,
+    "port": 5080,
+    "public_host": "",
+    "render_from": [
+      "127.0.0.1"
+    ],
+    "keep_hours": 24
+  },
+  "serve_unity": true,
+  "pose_fanout_port": 5055,
+  "pose_slot_ports": {
+    "A": 5056,
+    "B": 5057
+  }
+}

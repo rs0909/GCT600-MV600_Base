@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf3510f6899d594ea61afa0403821bc, type: 3}
+  m_Name: Taegeuk5_FourCut
+  m_EditorClassIdentifier: Assembly-CSharp::PoomsaeSequence
+  clip: {fileID: 1827226128182048838, guid: 0e01992a611b9fa43bc3963e56fad432, type: 3}
+  poses:
+  - label: "\uBA54\uC8FC\uBA39 \uB0B4\uB824\uCE58\uAE30 (hammer fist)"
+    time: 6.67
+    mode: 0
+    leadIn: 1
+    followThrough: 0.35
+    yawOffset: 0
+    clipFacingYaw: -27.129854
+    card: {fileID: 2800000, guid: ad8e37b46b7268c47a39e35807702885, type: 3}
+    snapshot: {fileID: 0}
+    limbDirections:
+    - {x: -0.8755652, y: 0.06188445, z: 0.47911996}
+    - {x: -0.7953436, y: 0.08717262, z: 0.5998579}
+    - {x: 0.020036716, y: -0.78351134, z: -0.6210543}
+    - {x: 0.08567215, y: -0.1824724, z: 0.9794714}
+    - {x: -0.19807443, y: -0.9690537, z: 0.14731422}
+    - {x: -0.097225584, y: -0.9952158, z: -0.009627948}
+    - {x: 0.17697302, y: -0.9779978, z: 0.11045784}
+    - {x: 0.040581163, y: -0.99810046, z: -0.046352524}
+    - {x: 0.9865017, y: -0.12740347, z: -0.102872826}
+    - {x: 0.039641093, y: 0.9907851, z: -0.1295121}
+  - label: "\uC900\uBE44\uC11C\uAE30 (ready stance)"
+    time: 40.1
+    mode: 0
+    leadIn: 1.2
+    followThrough: 0.35
+    yawOffset: 0
+    clipFacingYaw: -2.6607745
+    card: {fileID: 2800000, guid: ab2a155360af11242887b1ba45d0a993, type: 3}
+    snapshot: {fileID: 0}
+    limbDirections:
+    - {x: -0.15216963, y: -0.863612, z: 0.48064405}
+    - {x: 0.38432252, y: -0.75191927, z: 0.53564316}
+    - {x: 0.14341627, y: -0.85352516, z: 0.5009257}
+    - {x: -0.42087102, y: -0.6625796, z: 0.619561}
+    - {x: -0.14348383, y: -0.9867254, z: 0.07606193}
+    - {x: -0.093388654, y: -0.9944499, z: -0.048454948}
+    - {x: 0.17566815, y: -0.9820133, z: 0.06921438}
+    - {x: 0.13056907, y: -0.9891361, z: -0.067539}
+    - {x: 0.9999209, y: 0.0030859555, z: -0.012194187}
+    - {x: 0.0018434303, y: 0.99487287, z: -0.101116545}
+  - label: "\uC55E\uCC28\uAE30 (front kick)"
+    time: 11.23
+    mode: 1
+    leadIn: 0.8
+    followThrough: 0.35
+    yawOffset: 0
+    clipFacingYaw: -34.208324
+    card: {fileID: 2800000, guid: f113aa6c62fb77344bd5ed42ff9ee846, type: 3}
+    snapshot: {fileID: 0}
+    limbDirections:
+    - {x: 0.04498702, y: -0.8027739, z: 0.5945841}
+    - {x: 0.8662225, y: 0.26560125, z: 0.42321926}
+    - {x: 0.49483564, y: -0.78627545, z: 0.37001154}
+    - {x: -0.68186295, y: 0.16337568, z: 0.71300167}
+    - {x: 0.05966379, y: -0.9963605, z: 0.06087653}
+    - {x: 0.19246052, y: -0.9610336, z: -0.19842753}
+    - {x: 0.14327167, y: 0.9474896, z: 0.2858963}
+    - {x: 0.18188962, y: 0.9194195, z: 0.3486889}
+    - {x: 0.99391454, y: -0.052378263, z: -0.096904196}
+    - {x: -0.21842355, y: 0.9216031, z: -0.32084092}
+  - label: "\uC606\uCC28\uAE30 (side kick)"
+    time: 26.83
+    mode: 1
+    leadIn: 1
+    followThrough: 0.35
+    yawOffset: 90
+    clipFacingYaw: -84.3621
+    card: {fileID: 2800000, guid: 44fd66af24c2305418d97439c83cf6e2, type: 3}
+    snapshot: {fileID: 0}
+    limbDirections:
+    - {x: 0.5719113, y: -0.38552308, z: -0.7240783}
+    - {x: 0.7367444, y: 0.10572109, z: 0.6678553}
+    - {x: 0.79242235, y: 0.6084467, z: 0.043120097}
+    - {x: 0.7754581, y: 0.57382435, z: 0.26342028}
+    - {x: -0.2030684, y: -0.9791039, z: 0.010900846}
+    - {x: -0.15261728, y: -0.9864762, z: 0.05977278}
+    - {x: 0.66474557, y: 0.69741607, z: 0.26781356}
+    - {x: 0.7036008, y: 0.68649566, z: 0.18349259}
+    - {x: 0.44778657, y: 0.8932271, z: 0.040404826}
+    - {x: -0.974475, y: 0.22314635, z: -0.024578284}

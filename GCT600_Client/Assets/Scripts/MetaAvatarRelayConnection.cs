@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net.Sockets;
 using System.Text;
@@ -7,7 +8,9 @@ using System.Threading;
 
 namespace GCT600.AvatarNetworking
 {
-    // No Unity API calls on this worker. Queues hold at most one complete pose.
+    // No Unity API calls on this worker. Queues hold at most one complete pose, except with keepAll: then every
+    // received message is kept in order (up to MaxKept), for channels whose messages are not just the newest state
+    // (the photo booth results: each shot's preview and refined result must all arrive, also while the app is paused).
     public sealed class MetaAvatarRelayConnection : IDisposable
     {
         private readonly object gate = new object();
@@ -17,6 +20,9 @@ namespace GCT600.AvatarNetworking
         private readonly Thread worker;
         private TcpClient client;
         private byte[] outgoing, incoming;
+        private readonly bool keepAll;
+        private readonly Queue<byte[]> kept = new Queue<byte[]>();
+        private const int MaxKept = 256;
         private bool stopping, connected;
         private string status = "Connecting";
 
@@ -24,7 +30,11 @@ namespace GCT600.AvatarNetworking
         public bool Connected { get { lock (gate) return connected; } }
 
         public MetaAvatarRelayConnection(string host, int port, string channel, bool publisher)
+            : this(host, port, channel, publisher, false) { }
+
+        public MetaAvatarRelayConnection(string host, int port, string channel, bool publisher, bool keepAll)
         {
+            this.keepAll = keepAll;
             if (string.IsNullOrWhiteSpace(host) || port < 1 || port > 65535 ||
                 channel == null || !Regex.IsMatch(channel, @"\A[A-Za-z0-9_-]{1,64}\z"))
                 throw new ArgumentException("Check relay host, port and channel (ASCII letters/digits/_/-)");
@@ -50,6 +60,11 @@ namespace GCT600.AvatarNetworking
         {
             lock (gate)
             {
+                if (keepAll)
+                {
+                    packet = kept.Count > 0 ? kept.Dequeue() : null;
+                    return packet != null;
+                }
                 packet = incoming;
                 incoming = null;
                 return packet != null;
@@ -138,7 +153,12 @@ namespace GCT600.AvatarNetworking
                 lock (gate)
                 {
                     if (stopping) return;
-                    incoming = packet;
+                    if (keepAll)
+                    {
+                        if (kept.Count >= MaxKept) kept.Dequeue();
+                        kept.Enqueue(packet);
+                    }
+                    else incoming = packet;
                 }
             }
         }
